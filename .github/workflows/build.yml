@@ -19,11 +19,14 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: true
 
       - name: Install SDK Platform & Build Tools
         run: |
-          yes | sdkmanager --licenses
-          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          set -o pipefail
+          yes | sdkmanager --licenses > /dev/null || true
+          yes | sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
 
 
